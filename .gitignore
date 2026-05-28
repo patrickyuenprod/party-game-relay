@@ -1,0 +1,3 @@
+.godot/
+*.uid
+relay-server/node_modules/
