@@ -36,6 +36,7 @@ wss.on('connection', (ws) => {
 
     switch (data.type) {
       case 'create_room': {
+        if (playerRoom) { ws.send(JSON.stringify({ type: 'error', message: 'Already in a room' })); return; }
         playerId = data.player;
         const code = generateCode();
         playerRoom = code;
@@ -44,6 +45,7 @@ wss.on('connection', (ws) => {
         break;
       }
       case 'join_room': {
+        if (playerRoom) { ws.send(JSON.stringify({ type: 'error', message: 'Already in a room' })); return; }
         const code = data.room;
         if (!rooms[code]) { ws.send(JSON.stringify({ type: 'error', message: 'Room not found' })); return; }
         playerId = data.player;
